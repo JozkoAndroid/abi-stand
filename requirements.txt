@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+edupage-api
+cryptography
+tzdata
+pytest
+httpx

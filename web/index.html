@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abi-Stand · DIA-Noten aus EduPage</title>
+<meta name="description" content="Deine EduPage-Noten, jeden Tag abgeholt und nach den DIA-Regeln der Deutschen Schule Bratislava zur Abiturnote hochgerechnet.">
+<meta name="theme-color" content="#f8f6f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1a16" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt</a>
+
+<!-- signed out: what it is, signing in, the rules (public) -->
+<div id="public" hidden>
+  <div class="public">
+    <header class="public-top">
+      <span class="wordmark"><span class="tile" aria-hidden="true">15</span>Abi-Stand</span>
+      <span class="spacer"></span>
+      <a href="#regeln" class="btn quiet sm">So wird gerechnet</a>
+    </header>
+    <main id="main">
+      <div class="hero">
+        <section>
+          <h1>Deine Abiturnote, Halbjahr für Halbjahr.</h1>
+          <p class="lead">Abi-Stand holt deine Noten jeden Tag aus EduPage und rechnet sie nach den DIA-Regeln der Deutschen Schule Bratislava hoch: welche 36 Halbjahre zählen, was die fünf Prüfungen bringen, und was dir zur nächsten Note fehlt.</p>
+          <div class="sample" aria-label="Beispiel einer Notentabelle, keine echten Noten">
+            <span></span><span class="h">11.I</span><span class="h">11.II</span><span class="h">12.I</span><span class="h">12.II</span>
+            <span class="s">Mathematik</span><span class="pt counts">11</span><span class="pt counts">12</span><span class="pt none">–</span><span class="pt none">–</span>
+            <span class="s">Slowakisch</span><span class="pt counts">13</span><span class="pt">9</span><span class="pt none">–</span><span class="pt none">–</span>
+            <span class="s">Physik</span><span class="pt counts">10</span><span class="pt own">8</span><span class="pt none">–</span><span class="pt none">–</span>
+          </div>
+          <p class="sample-cap">Beispiel, keine echten Noten. Grün: zählt für dein Abitur.</p>
+        </section>
+        <section class="signin" aria-labelledby="signinHead">
+          <h2 id="signinHead">Mit EduPage anmelden</h2>
+          <p>Dein EduPage-Login ist dein Konto. Es gibt kein zweites Passwort.</p>
+          <form id="signinForm" novalidate>
+            <label class="field"><span>E-Mail oder Benutzername</span>
+              <input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+            <label class="field"><span>EduPage-Passwort</span>
+              <input name="password" type="password" autocomplete="current-password" required></label>
+            <details>
+              <summary>Andere Schule als die DSB?</summary>
+              <label class="field"><span>EduPage-Adresse der Schule</span>
+                <input name="school" placeholder="schule.edupage.org" autocapitalize="none" spellcheck="false"></label>
+              <p class="hint">Leer lassen findet die Schule meist selbst. Die Regeln hier sind die der DSB.</p>
+            </details>
+            <p class="error" id="signinError" role="alert" hidden></p>
+            <button class="btn primary" type="submit" id="signinBtn">Anmelden und Noten holen</button>
+          </form>
+          <div class="trust">
+            <p>Dein Passwort wird verschlüsselt gespeichert, damit der Server deine Noten jeden Tag nach der Schule abholen kann. Nur lesend: Abi-Stand ändert und sendet nichts in EduPage.</p>
+            <p>Du kannst den täglichen Abruf jederzeit stoppen oder dein Konto mit allen Daten löschen.</p>
+            <p>Ein Schülerprojekt. Kein Angebot der Schule und nicht von EduPage.</p>
+          </div>
+        </section>
+      </div>
+      <section class="public-rules" id="regeln" aria-labelledby="rulesHead">
+        <h2 id="rulesHead">So wird gerechnet</h2>
+        <p>Die Regeln des DIA an der Deutschen Schule Bratislava, Abitur 2028, aus den Unterlagen der Schule.</p>
+        <div class="rules" data-rules></div>
+      </section>
+    </main>
+    <footer class="public-foot">
+      <span>Abi-Stand</span>
+      <a href="https://github.com/JozkoAndroid/abi-stand">Quellcode</a>
+    </footer>
+  </div>
+</div>
+
+<!-- signed in -->
+<div id="app" hidden>
+  <header class="top">
+    <div class="top-row">
+      <span class="wordmark"><span class="tile" aria-hidden="true">15</span>Abi-Stand</span>
+      <span class="spacer"></span>
+      <a class="sync-state" id="syncState" href="#konto"><span class="dot" aria-hidden="true"></span><span class="txt"></span></a>
+    </div>
+    <nav class="tabs" aria-label="Bereiche">
+      <a href="#start">Übersicht</a>
+      <a href="#faecher">Fächer</a>
+      <a href="#einbringung">Einbringung</a>
+      <a href="#pruefungen">Prüfungen</a>
+      <a href="#konto">Konto</a>
+    </nav>
+  </header>
+  <main class="app" id="view" tabindex="-1"></main>
+</div>
+
+<div class="loading" id="boot">Lädt …</div>
+
+<dialog id="gradeDlg" aria-labelledby="gradeHead">
+  <form id="gradeForm" method="dialog">
+    <h2 id="gradeHead">Note</h2>
+    <p class="dlg-src" id="gradeSrc" hidden></p>
+    <div id="gradeOwn">
+      <label class="field"><span>Bezeichnung</span><input id="gEvent" maxlength="100" autocomplete="off" placeholder="z. B. Klausur Nr. 2"></label>
+      <div class="two">
+        <label class="field"><span>Halbjahr</span><select id="gTerm"></select></label>
+        <label class="field"><span>Kategorie</span><select id="gCat"></select></label>
+      </div>
+    </div>
+    <div class="two">
+      <label class="field"><span>Wert</span><input id="gValue" inputmode="decimal" maxlength="20" autocomplete="off" required></label>
+      <label class="field"><span>Skala</span><select id="gScale"><option value="p15">Punkte 0–15</option><option value="g6">Note 1–6 (1 = 14 …)</option><option value="ignore">Nicht mitzählen</option></select></label>
+    </div>
+    <label class="field"><span>Notiz</span><input id="gNote" maxlength="200" autocomplete="off"></label>
+    <div class="dlg-foot">
+      <button type="button" class="btn quiet danger sm" id="gDel" hidden>Löschen</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn sm" id="gCancel">Abbrechen</button>
+      <button type="submit" class="btn primary sm" value="save">Speichern</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirmDlg" aria-labelledby="confirmHead">
+  <form method="dialog">
+    <h2 id="confirmHead"></h2>
+    <p class="dlg-src" id="confirmText"></p>
+    <div class="dlg-foot">
+      <span class="spacer"></span>
+      <button class="btn sm" value="no">Abbrechen</button>
+      <button class="btn primary sm" value="yes" id="confirmYes"></button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
