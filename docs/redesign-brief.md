@@ -220,6 +220,10 @@ Check what happens when a teacher enters a grade that the student had already en
 - Same subject, same value, close date: merge silently, keep the teacher's entry.
 - Different value: a small banner, not a blocking pop-up: "Mathe: Lehrer 12, du 11. Welche gilt?" with two buttons.
 
+## 9a. New app icon
+
+New icons are in the repo root of branch claude/nice-edison-od00za: icon-192.png, icon-512.png, icon-512-maskable.png (white background, logo inside the maskable safe zone). Copy them over the live app's icons with the same file names, also use the new logo wherever the app shows its logo, and bump the service worker cache version so installed apps pick them up.
+
 ## 9b. Not doing
 
 - No list of upcoming Klausuren and no Klausur reminders (EduPage and Schoolhelp have them).
