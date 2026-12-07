@@ -176,6 +176,15 @@ Page structure:
    - "Genauer" to expand the full explanation and an example.
 4. Rules not confirmed yet get a small grey tag "noch offen". It disappears once the owner sends the teacher's answers.
 
+## 7b. Regeln as the one place for everything about the DIA
+
+The Regeln page becomes the complete reference for the DIA at this school. Nothing about the Abitur should live anywhere else.
+
+- Keep all rules in one data file (one entry per rule: id, plain sentence, details, status "bestätigt" or "noch offen"). The page, the checks and the Übersicht cards all read from it. When the teacher's answers arrive, only this file changes.
+- Add a section "Termine": Vorabitur, choice of Prüfungsfächer, choice of the presentation topic, exam period. The adaptive Übersicht uses these dates (e.g. exam tips only near the exam period, a reminder before the Prüfungsfächer must be chosen).
+- Add a search field at the top of Regeln ("Sport", "Ethik", "Vorabitur" jumps to the right rule).
+- Order: the 5 steps, then Prüfungen im Detail (written, oral, presentation), then Termine, then Begriffe (Einbringung, E I, E II, Vorabitur, explained in one sentence each).
+
 ## 8. Chemie
 
 Students take 2 of Biologie, Chemie, Physik.
