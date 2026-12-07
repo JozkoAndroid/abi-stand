@@ -9,7 +9,22 @@ Do only what is listed here. Everything else works and stays as it is.
 - Before any change: back up the current deployed version and all stored data. After deploy: check that grades, exam choices and the user list are still there.
 - No AI, no chatbot. All texts are pre-written templates filled with numbers.
 - Phone first, then tablet (2 columns), then desktop (3 columns).
-- Rules still open: the owner sends the teacher's answers later. Do not change calculations now, only presentation.
+- Two phases. **Phase 1 (now):** design and features from this brief, no change to calculations. **Phase 2 (after the teacher meeting):** the owner sends a photo of the answered question sheet (docs/fragen-herr-sauer.pdf). Then move all rules into the one rules file (section 7b), apply the answers, fix calculations where an answer differs, and switch the matching rules from "noch offen" to "bestätigt".
+
+## 0b. Facts the owner has already confirmed
+
+Treat these as settled (status "bestätigt"):
+
+- Halbjahresnote: Klausuren and sonstige Mitarbeit weighted exactly as in EduPage (50/50).
+- At most 7 counted half-years under 5 points, none with 0 points.
+- A subject counts with 0 half-years or at least 2, never just 1.
+- Geschichte: at least 2 half-years.
+- Chemie counts exactly like Biologie and Physik. Each student has 2 of the 3.
+- Prüfungsfach 1 = Deutsch. Prüfungsfach 2 = Mathe or Englisch.
+- Wirtschaft can be an exam subject, but only oral (Fach 4 or 5).
+- There is no extra oral exam to improve a written exam.
+- Slovak is a separate state Maturita with its own certificate and never appears on the DIA certificate. Open: whether Slovak half-years count among the 36 (question 3).
+- Likely, but on the sheet to confirm: every exam counts x4; Prüfungsfächer can be changed until the start of grade 12; the standard grade table (823 = 1,0).
 
 ## 1. Design direction
 
@@ -181,7 +196,11 @@ Page structure:
 The Regeln page becomes the complete reference for the DIA at this school. Nothing about the Abitur should live anywhere else.
 
 - Keep all rules in one data file (one entry per rule: id, plain sentence, details, status "bestätigt" or "noch offen"). The page, the checks and the Übersicht cards all read from it. When the teacher's answers arrive, only this file changes.
-- Add a section "Termine": Vorabitur, choice of Prüfungsfächer, choice of the presentation topic, exam period. The adaptive Übersicht uses these dates (e.g. exam tips only near the exam period, a reminder before the Prüfungsfächer must be chosen).
+- Add a section "Termine" with only the important dates that are usually NOT in EduPage: choice of Prüfungsfächer, choice of the presentation topic, Vorabitur, Abitur exam period. Dates live in the rules file (the EduPage connection only reads grades, so they are entered there, not fetched).
+- The adaptive Übersicht shows a reminder card a few weeks before each of these dates, e.g.:
+  > **Bald Prüfungsfächer wählen**
+  > Bis zum {date} musst du deine Prüfungsfächer festlegen. Schau vorher, welche Fächer bei dir am besten stehen.
+- No reminders for normal Klausuren. Those are in EduPage already.
 - Add a search field at the top of Regeln ("Sport", "Ethik", "Vorabitur" jumps to the right rule).
 - Order: the 5 steps, then Prüfungen im Detail (written, oral, presentation), then Termine, then Begriffe (Einbringung, E I, E II, Vorabitur, explained in one sentence each).
 
@@ -203,7 +222,7 @@ Check what happens when a teacher enters a grade that the student had already en
 
 ## 9b. Not doing
 
-- No list of upcoming Klausuren (Schoolhelp has that).
+- No list of upcoming Klausuren and no Klausur reminders (EduPage and Schoolhelp have them).
 - No chatbot, no AI texts, no optimistic/pessimistic mode, no forecast for this school year.
 
 ## 10. Done when
