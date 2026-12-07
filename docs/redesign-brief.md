@@ -93,7 +93,7 @@ Ziel, when one step is not enough (gain < missing):
 
 Hebel, exam subjects chosen:
 > **Hier lohnt sich Lernen**
-> Deine Prüfungen zählen vierfach. Ein Punkt mehr in der Prüfung in {subject} bringt dir 4 Punkte, ein Punkt mehr in einem Halbjahr nur gut einen.
+> Deine Abiturprüfungen zählen vierfach. Ein Punkt mehr in der Abiturprüfung in {subject} bringt dir 4 Punkte, ein Punkt mehr in einem Halbjahr nur gut einen.
 
 Hebel, half-years:
 > **Hier lohnt sich Lernen**
@@ -115,7 +115,9 @@ Alles gut:
 
 Score each subject = how much the total grows per extra point (half-year counted: 10/9 ≈ 1.1; exam: 4) times how much room there is (15 minus current value). Prefer future half-years and open exams. Only subjects that actually count right now.
 
-If the user has not chosen exam subjects yet: ignore exams in this card (do not guess) and add the line "Wähle deine Prüfungsfächer, dann werden die Tipps genauer."
+"Exams" here always means the 5 DIA Abitur exams (Prüfungsfächer 1-5), never the Slovak Maturita and never normal Klausuren.
+
+If the user has not chosen exam subjects yet: ignore exams in this card (do not guess) and add the line "Wähle deine Prüfungsfächer, dann werden die Tipps genauer." with a small pill button "Prüfungsfächer wählen" that opens the Prüfung tab.
 
 ### Bedingungen box
 
