@@ -180,7 +180,7 @@ Page structure:
 
 Students take 2 of Biologie, Chemie, Physik.
 
-- Add Chemie as a science subject (Aufgabenfeld III), same rules as Bio and Physik.
+- Add Chemie as a science subject (Aufgabenfeld III), same rules as Bio and Physik. Chemie can be Prüfungsfach 3 (like Bio and Physik), but only for students who take Chemie.
 - On first login (and under Mehr later): "Welche 2 Naturwissenschaften hast du?" with three chips, exactly two selectable. Pre-fill from the EduPage timetable or subject list, not from grades (a subject can have no grades yet).
 - Subjects the student does not take disappear from Fächer, Was zählt and Prüfung. Stored per account and synced.
 - Existing users: ask once on next open. Default for existing data: Biologie + Physik.
