@@ -62,6 +62,7 @@ Abmelden                            (red, last row)
 
 - Tapping a row with › opens a small sheet with the choices (radio list).
 - The exam assumption stays in Settings and stays synced per account. It is also editable per subject on the Prüfung page (section 5).
+- Nutzerliste: update the login notice so it says that two people (not "the person") running Abi-Stand see name, exam subjects and forecast.
 - Nutzerliste: visible to exactly two accounts, the owner and one second admin (the owner names them in chat). Match by EduPage account ID, never by display name.
 
 ## 3. Login
