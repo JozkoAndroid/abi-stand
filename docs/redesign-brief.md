@@ -91,13 +91,13 @@ Ziel, when one step is not enough (gain < missing):
 > **Dein nächster Schritt**
 > Bis zur {next_grade} fehlen dir noch {missing} Punkte. Das schaffst du nicht mit einem Fach allein, aber {subject_a} und {subject_b} bringen dir zusammen schon {gain}.
 
-Hebel, exam subjects chosen:
+Hebel, current half-year:
 > **Hier lohnt sich Lernen**
-> Deine Abiturprüfungen zählen vierfach. Ein Punkt mehr in der Abiturprüfung in {subject} bringt dir 4 Punkte, ein Punkt mehr in einem Halbjahr nur gut einen.
+> In {subject} stehst du dieses Halbjahr bei {current}. Das Fach zählt sicher für dein Abitur, also kommt jeder Punkt mehr direkt bei dir an.
 
-Hebel, half-years:
+Hebel, risk of a weak half-year:
 > **Hier lohnt sich Lernen**
-> {subject} zählt in allen vier Halbjahren für dein Abitur, und dort liegst du mit {avg} unter deinem Schnitt. Jeder Punkt mehr kommt direkt bei dir an.
+> {subject} liegt dieses Halbjahr bei {current} und wäre damit unter 5 Punkten. Mit {needed} Punkten in der nächsten Klausur bist du wieder auf der sicheren Seite.
 
 Neue Note, counts:
 > **Neue {points} in {subject}**
@@ -113,15 +113,35 @@ Alles gut:
 
 ### How "Hebel" picks the subject
 
-Score each subject = how much the total grows per extra point (half-year counted: 10/9 ≈ 1.1; exam: 4) times how much room there is (15 minus current value). Prefer future half-years and open exams. Only subjects that actually count right now.
+The Abitur exams are more than a year away, so the card is about **now**: the half-year that is running and the next one. No exam advice until the exam period is close (from January of the exam year). Until then, exams never appear in Hebel.
 
-"Exams" here always means the 5 DIA Abitur exams (Prüfungsfächer 1-5), never the Slovak Maturita and never normal Klausuren.
+Pick the subject in this order:
+1. A subject where the current half-year would end under 5 points (risk for the "max. 7 under 5" rule).
+2. A subject that must count all 4 half-years (Deutsch, Mathe, Englisch, the chosen Prüfungsfächer) and is below the student's own average. These cannot be struck out, so they matter most.
+3. A subject whose current half-year is just below the cut-off to be counted: a little more lifts it into the 36.
+Skip subjects whose current half-year will be struck out anyway.
 
-If the user has not chosen exam subjects yet: ignore exams in this card (do not guess) and add the line "Wähle deine Prüfungsfächer, dann werden die Tipps genauer." with a small pill button "Prüfungsfächer wählen" that opens the Prüfung tab.
+If the user has not chosen Prüfungsfächer yet, add the line "Wähle deine Prüfungsfächer, dann weiß die App, welche Fächer alle vier Halbjahre zählen müssen." with a small pill button "Prüfungsfächer wählen" that opens the Prüfung tab.
 
 ### Bedingungen box
 
 Tapping it opens one row per condition: "Halbjahre unter 5 Punkten · 3 von höchstens 7 · ok". Closest to failing first. Each row links to its place on the Regeln page.
+
+## 4b. Boxes, not loose text (all screens)
+
+- Every content block sits in its own box (card). Loose text on the page is only the page title and at most one intro sentence.
+- One idea per box. If a box needs a second paragraph, it is two boxes.
+- Boxes keep the tight, polished type from section 1: big tight headings, short muted body text.
+
+## 4c. One subject list for the whole app
+
+Fächer, Was zählt and Prüfung show the same 11 subjects in lists that look different today (different heights, badges in one, plain text in the other). Build one shared list component and use it everywhere:
+
+- Same row height, padding, radius, font size and column header ("Fach") on every page.
+- Left side identical everywhere: subject name, then one badge in one style: "Pflicht", "Prüfungsfach 2", "mind. 2", "genau 3", "frei".
+- Right side is the only part that changes per page: Fächer = the 4 half-year grades; Was zählt = the 4 half-years counted or struck out + "3/4"; Prüfung = exam slot and points.
+- Same legend style at the bottom of each list.
+- Number font: turn off the slashed zero. Today "0/4" reads like "Ø/4" and "unter 05" looks odd. Write "unter 5".
 
 ## 5. Prüfung
 
@@ -172,8 +192,14 @@ Check what happens when a teacher enters a grade that the student had already en
 - Same subject, same value, close date: merge silently, keep the teacher's entry.
 - Different value: a small banner, not a blocking pop-up: "Mathe: Lehrer 12, du 11. Welche gilt?" with two buttons.
 
+## 9b. Not doing
+
+- No list of upcoming Klausuren (Schoolhelp has that).
+- No chatbot, no AI texts, no optimistic/pessimistic mode, no forecast for this school year.
+
 ## 10. Done when
 
 - Phone 390px, tablet 820px and desktop 1440px screenshots look aligned and calm.
 - All existing data still there after deploy.
+- Fächer, Was zählt and Prüfung lists are visibly the same component.
 - Every card text on Übersicht reads as a normal sentence a student understands on first read.
